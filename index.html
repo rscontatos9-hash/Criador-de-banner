@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criador de Banner com CTA - Premium</title>
+    <!-- Fontes Premium de Alta Conversão -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Montserrat:wght@700;900&family=Bebas+Neue&family=Pacifico&family=Poppins:wght@700;900&family=Open+Sans:wght@700;800&family=Raleway:wght@700;900&family=Ubuntu:wght@700&family=Oswald:wght@700&family=Nunito:wght@700;900&family=Playfair+Display:wght@700&family=Merriweather:wght@700&family=Lato:wght@700;900&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-hover: #5A52E5;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px 10px;
+        }
+
+        .container {
+            background-color: var(--card);
+            padding: 30px 20px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        h1 { text-align: center; margin-bottom: 5px; color: var(--text); font-size: 1.8rem; font-weight: 900; letter-spacing: -1px; }
+        p.subtitle { text-align: center; color: var(--text-muted); margin-bottom: 25px; font-size: 0.85rem; }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; }
+        .input-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; }
+
+        input[type="text"], select {
+            width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+            background-color: #0f172a; color: var(--text); font-size: 0.9rem; outline: none;
+            transition: all 0.2s; height: 48px;
+        }
+
+        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2); }
+
+        .style-group {
+            background: rgba(0,0,0,0.2); padding: 20px; border-radius: 18px;
+            border: 1px solid var(--border); margin-bottom: 20px;
+        }
+
+        .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .style-item input[type="color"] { width: 100%; height: 48px; border: 1px solid var(--border); cursor: pointer; background: #0f172a; border-radius: 10px; padding: 4px; }
+
+        .preview-box {
+            background: radial-gradient(circle at top, #1e293b, #080e1a);
+            padding: 50px 20px; border-radius: 18px; border: 1px solid var(--border);
+            margin: 20px 0; min-height: 220px; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; box-shadow: inset 0 4px 20px rgba(0,0,0,0.4);
+        }
+        .preview-tag { position: absolute; top: 12px; left: 15px; font-size: 0.6rem; color: var(--text-muted); font-weight: 900; text-transform: uppercase; }
+
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn {
+            padding: 15px; border: none; border-radius: 12px; font-size: 0.85rem; font-weight: 800;
+            cursor: pointer; transition: 0.3s; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-show { background: #334155; color: white; }
+        .btn-copy { background: var(--primary); color: white; }
+        .btn-copy:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+        #codeContainer { display: none; margin-top: 20px; animation: fadeIn 0.4s ease; }
+        #htmlOutput { 
+            background: #000; color: #10b981; padding: 15px; border-radius: 12px; 
+            font-family: 'Courier New', monospace; font-size: 0.7rem; word-break: break-all;
+            border: 1px solid var(--border); max-height: 200px; overflow-y: auto;
+        }
+
+        .clear-btn {
+            width: 100%; margin-top: 20px; padding: 12px; background: transparent;
+            color: var(--text-muted); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; font-weight: 600;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 500px) { .input-row, .style-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Criador de Banner com CTA ✨</h1>
+        <p class="subtitle">Design Profissional & Alta Conversão</p>
+
+        <div class="input-row">
+            <div class="input-group">
+                <label>Link de Destino</label>
+                <input type="text" id="urlInput" placeholder="https://..." oninput="generate()">
+            </div>
+            <div class="input-group">
+                <label>Texto do CTA</label>
+                <input type="text" id="phraseInput" placeholder="CLIQUE AQUI" oninput="generate()">
+            </div>
+        </div>
+
+        <div class="style-group">
+            <div class="style-grid">
+                <div class="style-item">
+                    <label>Ícone</label>
+                    <select id="iconInput" onchange="generate()">
+                        <option value="">Sem Ícone</option>
+                        <option value="🔥">🔥 Fogo</option>
+                        <option value="⚡">⚡ Raio</option>
+                        <option value="🛒">🛒 Compra</option>
+                        <option value="💥">💥 Impacto</option>
+                        <option value="⭐">⭐ Estrela</option>
+                        <option value="🎯">🎯 Alvo</option>
+                        <option value="🎁">🎁 Presente</option>
+                        <option value="🚀">🚀 Foguete</option>
+                        <option value="💎">💎 Diamante</option>
+                    </select>
+                </div>
+                <div class="style-item">
+                    <label>Fonte Premium</label>
+                    <select id="fontFamily" onchange="generate()">
+                        <option value="'Poppins', sans-serif">Poppins (Marketing)</option>
+                        <option value="'Montserrat', sans-serif">Montserrat</option>
+                        <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                        <option value="'Oswald', sans-serif">Oswald (Bold)</option>
+                        <option value="'Raleway', sans-serif">Raleway</option>
+                        <option value="'Nunito', sans-serif">Nunito (Round)</option>
+                        <option value="'Roboto', sans-serif">Roboto</option>
+                        <option value="'Inter', sans-serif">Inter</option>
+                        <option value="'Lato', sans-serif">Lato</option>
+                        <option value="'Open Sans', sans-serif">Open Sans</option>
+                        <option value="'Playfair Display', serif">Luxo</option>
+                        <option value="'Pacifico', cursive">Retro</option>
+                        <option value="'Arial Black', sans-serif">Arial Black</option>
+                        <option value="Impact, sans-serif">Impacto</option>
+                    </select>
+                </div>
+                <div class="style-item">
+                    <label>Cor Texto</label>
+                    <input type="color" id="linkColor" value="#ffffff" oninput="generate()">
+                </div>
+                <div class="style-item">
+                    <label>Cor Fundo</label>
+                    <input type="color" id="linkBgColor" value="#6C63FF" oninput="generate()">
+                </div>
+                <div class="style-item">
+                    <label>Banner</label>
+                    <select id="bannerType" onchange="generate()">
+                        <option value="flat">Simples (Flat)</option>
+                        <option value="pill">Pílula (Redondo)</option>
+                        <option value="neon">Brilho Neon</option>
+                        <option value="3d">Botão 3D</option>
+                        <option value="glass">Vidro (Glass)</option>
+                        <option value="floating-capsule">Floating Capsule</option>
+                        <option value="edge-gradient">Edge-to-Edge</option>
+                        <option value="sticky-bottom">Sticky Bottom Bar</option>
+                    </select>
+                </div>
+                <div class="style-item">
+                    <label>Tamanho</label>
+                    <select id="bannerSize" onchange="generate()">
+                        <option value="12px 24px|auto">Padrão (Compacto)</option>
+                        <option value="18px 40px|auto">Médio (Conversão)</option>
+                        <option value="25px 60px|auto">Grande (Impacto)</option>
+                        <option value="20px 20px|100%">Largura Total (Página)</option>
+                        <option value="15px 30px|300px">Sidebar (300px)</option>
+                        <option value="10px 20px|100%">Slim (Fino)</option>
+                    </select>
+                </div>
+                <div class="style-item">
+                    <label>Animação CTA</label>
+                    <select id="animationType" onchange="generate()">
+                        <option value="none">Nenhuma</option>
+                        <option value="sweep 2s infinite">Luz Passante ✨</option>
+                        <option value="pulse 1.5s infinite">Pulsar</option>
+                        <option value="float 2s infinite">Flutuar</option>
+                        <option value="shake 0.5s infinite">Tremer</option>
+                        <option value="bounce 1s infinite">Pular</option>
+                        <option value="heartbeat 1.5s infinite">Batida ❤️</option>
+                        <option value="jello 2s infinite">Gelatina</option>
+                        <option value="wobble 2s infinite">Balanço</option>
+                        <option value="tada 2s infinite">Tadaaa! 🎉</option>
+                        <option value="rubberBand 1s infinite">Elástico</option>
+                        <option value="flip 3s infinite">Giro 3D</option>
+                        <option value="swing 2s infinite">Pêndulo</option>
+                        <option value="flash 1.5s infinite">Flash</option>
+                        <option value="glowPulse 2s infinite">Brilho</option>
+                        <option value="zoomPulse 2s infinite">Zoom</option>
+                    </select>
+                </div>
+                <div class="style-item">
+                    <label>Fonte: <span id="fontSizeVal">18px</span></label>
+                    <input type="range" id="linkFontSize" min="10" max="45" value="18" style="width: 100%; accent-color: var(--primary);" oninput="generate()">
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-box">
+            <span class="preview-tag">Preview Real-Time</span>
+            <div id="previewOutput"></div>
+        </div>
+
+        <div class="action-grid">
+            <button class="btn btn-show" onclick="toggleCode()">👁️ Mostrar Código</button>
+            <button class="btn btn-copy" onclick="copyHTML()">📋 Copiar HTML</button>
+        </div>
+
+        <div id="codeContainer">
+            <div id="htmlOutput"></div>
+        </div>
+
+        <button class="clear-btn" onclick="window.location.reload()">Resetar Configurações</button>
+    </div>
+
+    <script>
+        function generate() {
+            // Proteção contra aspas que quebram o código
+            const rawUrl = document.getElementById('urlInput').value.trim() || '#';
+            const url = rawUrl.replace(/"/g, '"');
+            
+            const rawPhrase = document.getElementById('phraseInput').value.trim() || 'CLIQUE AQUI';
+            const phrase = rawPhrase.replace(/"/g, '"');
+
+            const icon = document.getElementById('iconInput').value;
+            const color = document.getElementById('linkColor').value;
+            const bg = document.getElementById('linkBgColor').value;
+            const banner = document.getElementById('bannerType').value;
+            const anim = document.getElementById('animationType').value;
+            const font = document.getElementById('fontFamily').value;
+            const size = document.getElementById('linkFontSize').value;
+            const sizeData = document.getElementById('bannerSize').value.split('|');
+            
+            document.getElementById('fontSizeVal').innerText = size + 'px';
+
+            // Lógica para importar a fonte dinamicamente no código gerado
+            const fontName = font.split(',')[0].replace(/'/g, '').replace(/\s+/g, '+');
+            const fontImport = `@import url('https://fonts.googleapis.com/css2?family=${fontName}:wght@700;900&display=swap');`;
+
+            let extra = "";
+            let sweep = "";
+
+            if (anim.includes("sweep")) {
+                sweep = `background-image: linear-gradient(90deg, ${bg} 0%, ${bg} 40%, rgba(255,255,255,0.6) 50%, ${bg} 60%, ${bg} 100%) !important; background-size: 200% 100% !important;`;
+            }
+
+            if (banner === 'pill') extra = "border-radius: 50px !important;";
+            else if (banner === 'neon') extra = `box-shadow: 0 0 20px ${bg} !important; border-radius: 8px !important;`;
+            else if (banner === '3d') extra = `border-bottom: 5px solid rgba(0,0,0,0.3) !important; border-radius: 8px !important;`;
+            else if (banner === 'glass') extra = `background: rgba(255,255,255,0.2) !important; backdrop-filter: blur(8px) !important; border: 1px solid rgba(255,255,255,0.3) !important; border-radius: 12px !important;`;
+            else if (banner === 'floating-capsule') extra = `border-radius: 50px !important; box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;`;
+            else if (banner === 'edge-gradient') extra = `width: 100% !important; border-radius: 0 !important;`;
+            else if (banner === 'sticky-bottom') extra = `position: fixed !important; bottom: 20px !important; left: 5% !important; width: 90% !important; z-index: 2147483647 !important; border-radius: 12px !important;`;
+            else extra = "border-radius: 8px !important;";
+
+            const keyframes = `<style>
+                ${fontImport}
+                @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+                @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+                @keyframes sweep { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+                @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+                @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+                @keyframes heartbeat { 0% { transform: scale(1); } 14% { transform: scale(1.1); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 70% { transform: scale(1); } }
+                @keyframes jello { 11.1% { transform: none } 22.2% { transform: skewX(-12.5deg) skewY(-12.5deg) } 33.3% { transform: skewX(6.25deg) skewY(6.25deg) } 44.4% { transform: skewX(-3.125deg) skewY(-3.125deg) } 55.5% { transform: skewX(1.5625deg) skewY(1.5625deg) } 66.6% { transform: skewX(-0.78125deg) skewY(-0.78125deg) } 77.7% { transform: skewX(0.390625deg) skewY(0.390625deg) } 88.8% { transform: skewX(-0.1953125deg) skewY(-0.1953125deg) } 100% { transform: none } }
+                @keyframes wobble { 0% { transform: none } 15% { transform: translate3d(-25%, 0, 0) rotate3d(0, 0, 1, -5deg) } 30% { transform: translate3d(20%, 0, 0) rotate3d(0, 0, 1, 3deg) } 45% { transform: translate3d(-15%, 0, 0) rotate3d(0, 0, 1, -3deg) } 60% { transform: translate3d(10%, 0, 0) rotate3d(0, 0, 1, 2deg) } 75% { transform: translate3d(-5%, 0, 0) rotate3d(0, 0, 1, -1deg) } 100% { transform: none } }
+                @keyframes tada { 0% { transform: scale3d(1, 1, 1) } 10%, 20% { transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg) } 30%, 50%, 70%, 90% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg) } 40%, 60%, 80% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg) } 100% { transform: scale3d(1, 1, 1) } }
+                @keyframes rubberBand { 0% { transform: scale3d(1, 1, 1) } 30% { transform: scale3d(1.25, .75, 1) } 40% { transform: scale3d(.75, 1.25, 1) } 50% { transform: scale3d(1.15, .85, 1) } 65% { transform: scale3d(.95, 1.05, 1) } 75% { transform: scale3d(1.05, .95, 1) } 100% { transform: scale3d(1, 1, 1) } }
+                @keyframes flip { 0% { transform: perspective(400px) rotate3d(0, 1, 0, -360deg); } 40% { transform: perspective(400px) translate3d(0, 0, 150px) rotate3d(0, 1, 0, -190deg); } 50% { transform: perspective(400px) translate3d(0, 0, 150px) rotate3d(0, 1, 0, -170deg); } 80% { transform: perspective(400px) scale3d(.95, .95, .95); } 100% { transform: perspective(400px); } }
+                @keyframes swing { 20% { transform: rotate3d(0, 0, 1, 15deg) } 40% { transform: rotate3d(0, 0, 1, -10deg) } 60% { transform: rotate3d(0, 0, 1, 5deg) } 80% { transform: rotate3d(0, 0, 1, -5deg) } 100% { transform: rotate3d(0, 0, 1, 0deg) } }
+                @keyframes flash { 0%, 50%, 100% { opacity: 1 } 25%, 75% { opacity: 0 } }
+                @keyframes glowPulse { 0% { box-shadow: 0 0 5px rgba(255,255,255,0.2); } 50% { box-shadow: 0 0 25px rgba(255,255,255,0.6); } 100% { box-shadow: 0 0 5px rgba(255,255,255,0.2); } }
+                @keyframes zoomPulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+            </style>`;
+
+            const style = `display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: ${sizeData[0]} !important; width: ${sizeData[1]} !important; color: ${color} !important; background-color: ${bg} !important; ${sweep} font-size: ${size}px !important; font-weight: 900 !important; text-decoration: none !important; font-family: ${font} !important; animation: ${anim} !important; ${extra} transition: 0.3s !important; text-align: center !important; box-shadow: 0 10px 25px rgba(0,0,0,0.2); box-sizing: border-box !important;`;
+            
+            const content = icon ? `<span>${icon}</span> ${phrase}` : phrase;
+            const finalHTML = `<div style="text-align:center; margin: 15px 0; clear:both; width:100%;">${keyframes}<a href="${url}" target="_blank" style="${style}">${content}</a></div>`;
+
+            document.getElementById('previewOutput').innerHTML = finalHTML;
+            document.getElementById('htmlOutput').innerText = finalHTML;
+        }
+
+        function toggleCode() {
+            const el = document.getElementById('codeContainer');
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function copyHTML() {
+            const text = document.getElementById('htmlOutput').innerText;
+            navigator.clipboard.writeText(text).then(() => alert("CTA Copiado com Sucesso! 🚀"));
+        }
+
+        generate();
+    </script>
+</body>
+</html>
